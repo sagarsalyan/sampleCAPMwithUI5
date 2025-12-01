@@ -10,10 +10,18 @@
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
-    "@sap/cds-dk": "^9"
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-cap-sample-ui5": "cds watch --open com.capsampleui5/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy cap-sample --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "build:cf": "ui5 build --all --dest dist"
   },
   "private": true,
   "cds": {
@@ -38,5 +46,8 @@
         "auth": "xsuaa"
       }
     }
-  }
+  },
+  "workspaces": [
+    "app/*"
+  ]
 }

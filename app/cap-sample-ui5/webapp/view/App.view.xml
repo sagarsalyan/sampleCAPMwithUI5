@@ -1,0 +1,15 @@
+<mvc:View controllerName="com.capsampleui5.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App>
+    <Page id="page" title="{i18n>title}">
+        <List items="{
+			path: '/Teachers'
+		}" >
+            <StandardListItem
+			title="{name}"
+			counter="{gender}"/>
+        </List>
+    </Page>
+    </App>
+</mvc:View>
